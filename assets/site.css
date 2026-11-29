@@ -31,7 +31,7 @@ p{margin:0 0 1em}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
 
 /* header */
-.hdr{position:sticky;top:0;z-index:50;background:rgba(18,54,41,.97);backdrop-filter:blur(8px);color:#fff}
+.hdr{position:sticky;top:0;z-index:50;background:#123629;color:#fff}
 .hdr .wrap{display:flex;align-items:center;gap:18px;height:var(--hdr)}
 .brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;flex:none}
 .brand img{width:44px;height:44px;object-fit:contain;background:#fff;border-radius:50%;padding:3px}

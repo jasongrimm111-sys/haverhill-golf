@@ -10,7 +10,7 @@
 <link rel="icon" href="img/crest.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261130l">
+<link rel="stylesheet" href="assets/site.css?v=20261129m">
 
 </head>
 <body>
@@ -48,22 +48,12 @@
   </div>
   <div class="base"><span>© <span data-year>2026</span> HAVERHILL GOLF CLUB LTD · VAT 368 4261 32</span><span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="cookies.html">Cookies</a> · Website by <a href="https://www.grimmittgames.com" target="_blank" rel="noopener">Grimmitt Games</a></span></div>
 </div></footer>
-<script>(function(){var q=new URLSearchParams(location.search),t=q.get('t')||'',k=q.get('k')||'',box=document.getElementById('enq'),f=document.getElementById('enqReply');
-function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function when(a){return new Date(a).toLocaleString('en-GB',{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}
-var ep=(window.HGC||{}).endpoint;if(!ep||!/^E-[A-Z0-9]{6}$/.test(t)||!/^[a-f0-9]{32}$/.test(k)){box.innerHTML='<div class="note">This link isn’t complete, or online conversations aren’t available just yet. Please email <a href="mailto:admin@haverhillgc.co.uk">admin@haverhillgc.co.uk</a> or call 01440 761951.</div>';return}
-function load(){fetch(ep.replace(/\/$/,'')+'/enquiry?t='+encodeURIComponent(t)+'&k='+encodeURIComponent(k)).then(function(r){return r.json()}).then(function(d){
- if(d.pending){box.innerHTML='<div class="note">Thank you, your enquiry has been received. It will appear here within a few minutes; please refresh shortly.</div>';return}
- if(d.error){box.innerHTML='<div class="note">'+esc(d.error)+'</div>';return}
- box.innerHTML='<div class="enq-head"><span class="badge-st '+(d.status==='closed'?'closed':'open')+'">'+(d.status==='closed'?'Closed':'Open')+'</span> <b>'+esc(d.topic)+'</b> · '+esc(d.id)+'</div><div class="thread">'+d.messages.map(function(m){return '<div class="msg '+(m.from==='staff'?'staff':'guest')+'"><div class="who">'+(m.from==='staff'?esc(m.by||'Haverhill Golf Club'):'You')+' · '+when(m.at)+'</div><div class="txt">'+esc(m.text).replace(/\n/g,'<br>')+'</div></div>'}).join('')+'</div>'+(d.status==='closed'?'<p class="small muted" style="margin-top:16px">This enquiry is closed. Sending a message will reopen it.</p>':'');f.hidden=false})
- .catch(function(){box.innerHTML='<div class="note">We couldn’t load your conversation just now. Please try again shortly.</div>'})}
-f.onsubmit=async function(e){e.preventDefault();if(window.HGCValidate&&!(await HGCValidate(f)))return;var msg=f.querySelector('.form-msg'),b=f.querySelector('button');b.disabled=true;
- try{var r=await fetch(ep.replace(/\/$/,'')+'/reply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({t:t,k:k,message:f.message.value})});if(!r.ok)throw 0;f.reset();msg.className='form-msg ok';msg.textContent='Sent. The club will be notified and will reply here.';setTimeout(load,1500)}catch(x){msg.className='form-msg bad';msg.textContent='That didn’t send. Please try again, or email admin@haverhillgc.co.uk.'}b.disabled=false};load()})();</script>
+<script src="assets/enquiry.js?v=20261129m" defer></script>
 <script>window.HGC = { endpoint: '', email: 'admin@haverhillgc.co.uk', phone: '01440 761951' };</script>
 
-<script src="assets/dates.js?v=20261130l"></script>
-<script src="assets/forms.js?v=20261130l"></script>
-<script src="assets/site.js?v=20261130l"></script>
-<script src="assets/chat.js?v=20261130l"></script>
+<script src="assets/dates.js?v=20261129m"></script>
+<script src="assets/forms.js?v=20261129m"></script>
+<script src="assets/site.js?v=20261129m"></script>
+<script src="assets/chat.js?v=20261129m"></script>
 </body>
 </html>

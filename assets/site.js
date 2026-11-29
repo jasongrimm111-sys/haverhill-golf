@@ -6,8 +6,12 @@ window.HGC = Object.assign({ endpoint: '', email: 'admin@haverhillgc.co.uk', pho
 
   // ---- menu ----
   const mb = $('.menu-btn');
-  let menuY = 0;
-  if (mb) mb.onclick = () => { const o = !document.body.classList.contains('menu-open'); if (o) menuY = scrollY; document.body.classList.toggle('menu-open', o); document.documentElement.classList.toggle('menu-open', o); if (!o) scrollTo({ top: menuY, behavior: 'instant' }); mb.setAttribute('aria-expanded', o); mb.textContent = o ? 'Close' : 'Menu'; };
+  // holds the page still behind full-screen panels (phone menu, chat); several can be open at once
+  let lockN = 0, lockY = 0;
+  window.HGCLock = on => { const b = document.body;
+    if (on) { if (lockN++ === 0) { lockY = scrollY; b.style.top = -lockY + 'px'; b.classList.add('locked'); } }
+    else if (lockN > 0 && --lockN === 0) { b.classList.remove('locked'); b.style.top = ''; scrollTo({ top: lockY, behavior: 'instant' }); } };
+  if (mb) mb.onclick = () => { const o = !document.body.classList.contains('menu-open'); document.body.classList.toggle('menu-open', o); document.documentElement.classList.toggle('menu-open', o); if (innerWidth <= 1023 || !o) HGCLock(o); mb.setAttribute('aria-expanded', o); mb.textContent = o ? 'Close' : 'Menu'; };
   $$('.nav > li > button').forEach(b => b.onclick = () => { if (innerWidth > 1023) return; const li = b.parentElement, o = li.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) mb.click(); });
 

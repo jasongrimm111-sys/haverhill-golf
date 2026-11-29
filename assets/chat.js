@@ -96,10 +96,10 @@
       location.href = `mailto:${C.email}?subject=${encodeURIComponent('Website enquiry: ' + d.topic)}&body=${encodeURIComponent(body.slice(0, 1800))}`;
       out.hidden = false; out.textContent = `Your email app should open with the message ready to send to ${C.email}. If not, please call ${C.phone}.`; b.disabled = false; };
   }
-  function open() { panel.hidden = false; root.classList.add('on'); document.body.classList.add('chat-open'); document.documentElement.classList.add('chat-open'); fab.setAttribute('aria-expanded', 'true'); if (matchMedia('(hover: hover) and (pointer: fine)').matches) input.focus();   // phones: no keyboard until they tap the box, so the popular questions show
+  function open() { if (!panel.hidden) return; panel.hidden = false; root.classList.add('on'); if (innerWidth <= 980 && window.HGCLock) { HGCLock(true); open.locked = true; } document.body.classList.add('chat-open'); document.documentElement.classList.add('chat-open'); fab.setAttribute('aria-expanded', 'true'); if (matchMedia('(hover: hover) and (pointer: fine)').matches) input.focus();   // phones: no keyboard until they tap the box, so the popular questions show
     if (!logEl.children.length) { const w = document.createElement('div'); w.className = 'chat-welcome'; w.innerHTML = '<b>Hello, how can we help?</b><span>Ask about green fees, tee times, the course, membership, lessons, societies or the clubhouse.</span>'; logEl.appendChild(w);
       const s = document.createElement('div'); s.className = 'chat-sugg'; s.innerHTML = '<small>Popular questions</small>' + SUGG.map(x => `<button type="button">${esc(x)}</button>`).join(''); s.querySelectorAll('button').forEach(b => b.onclick = () => send(b.textContent)); logEl.appendChild(s); } }
-  function close() { panel.hidden = true; root.classList.remove('on'); document.body.classList.remove('chat-open'); document.documentElement.classList.remove('chat-open'); fab.setAttribute('aria-expanded', 'false'); fab.focus(); }
+  function close() { if (panel.hidden) return; panel.hidden = true; root.classList.remove('on'); if (open.locked && window.HGCLock) { HGCLock(false); open.locked = false; } document.body.classList.remove('chat-open'); document.documentElement.classList.remove('chat-open'); fab.setAttribute('aria-expanded', 'false'); fab.focus(); }
   fab.onclick = () => panel.hidden ? open() : close();
   root.querySelector('.chat-x').onclick = close;
   root.querySelector('.chat-contact').onclick = () => { if (panel.hidden) open(); contactForm(); };

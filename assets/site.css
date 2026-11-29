@@ -587,3 +587,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 .inp:focus{box-shadow:0 0 0 3px rgba(47,106,71,.45)}
 /* people who ask their device for less motion */
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+
+/* page held still behind the phone menu and chat (replaces the height:100% lock, which made iPhones jump) */
+@media (max-width:1023px){html.menu-open,html.menu-open body{height:auto}}
+@media (max-width:980px){html.chat-open,html.chat-open body{height:auto}}
+body.locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}

@@ -592,3 +592,6 @@ a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visi
 @media (max-width:1023px){html.menu-open,html.menu-open body{height:auto}}
 @media (max-width:980px){html.chat-open,html.chat-open body{height:auto}}
 body.locked{position:fixed;left:0;right:0;width:100%;overflow:hidden}
+/* the phone menu sits under the header even with the announcement bar showing (2026-11-29) */
+@media (max-width:1023px){.nav{top:var(--navtop,var(--hdr))}}
+@media (max-width:640px){.notice-bar{font-size:14px}.notice-bar .wrap{padding:8px 44px 8px 16px;gap:2px 12px}}

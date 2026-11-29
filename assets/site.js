@@ -11,7 +11,13 @@ window.HGC = Object.assign({ endpoint: '', email: 'admin@haverhillgc.co.uk', pho
   window.HGCLock = on => { const b = document.body;
     if (on) { if (lockN++ === 0) { lockY = scrollY; b.style.top = -lockY + 'px'; b.classList.add('locked'); } }
     else if (lockN > 0 && --lockN === 0) { b.classList.remove('locked'); b.style.top = ''; scrollTo({ top: lockY, behavior: 'instant' }); } };
-  if (mb) mb.onclick = () => { const o = !document.body.classList.contains('menu-open'); document.body.classList.toggle('menu-open', o); document.documentElement.classList.toggle('menu-open', o); if (innerWidth <= 1023 || !o) HGCLock(o); mb.setAttribute('aria-expanded', o); mb.textContent = o ? 'Close' : 'Menu'; };
+  // the phone menu opens right under the header, wherever it is (an announcement bar above it pushes it down)
+  const navTop = () => { const h = document.querySelector('.hdr'); if (h) document.documentElement.style.setProperty('--navtop', Math.max(0, Math.round(h.getBoundingClientRect().bottom)) + 'px'); };
+  addEventListener('resize', () => { if (document.body.classList.contains('menu-open')) navTop(); });
+  if (mb) mb.onclick = () => { const o = !document.body.classList.contains('menu-open'); const hd = document.querySelector('.hdr'); if (o) navTop(); const hTop = hd ? Math.max(0, Math.round(hd.getBoundingClientRect().top)) : 0;
+    document.body.classList.toggle('menu-open', o); document.documentElement.classList.toggle('menu-open', o); if (innerWidth <= 1023 || !o) HGCLock(o);
+    // the header stays exactly where it was while the page behind is held still (so the logo and Close button stay in view)
+    if (hd) { if (o && innerWidth <= 1023) Object.assign(hd.style, { position: 'fixed', top: hTop + 'px', left: '0', right: '0' }); else Object.assign(hd.style, { position: '', top: '', left: '', right: '' }); } mb.setAttribute('aria-expanded', o); mb.textContent = o ? 'Close' : 'Menu'; };
   $$('.nav > li > button').forEach(b => b.onclick = () => { if (innerWidth > 1023) return; const li = b.parentElement, o = li.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) mb.click(); });
 

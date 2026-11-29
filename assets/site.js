@@ -6,7 +6,8 @@ window.HGC = Object.assign({ endpoint: '', email: 'admin@haverhillgc.co.uk', pho
 
   // ---- menu ----
   const mb = $('.menu-btn');
-  if (mb) mb.onclick = () => { const o = document.body.classList.toggle('menu-open'); document.documentElement.classList.toggle('menu-open', o); if (o) scrollTo(0, scrollY); mb.setAttribute('aria-expanded', o); mb.textContent = o ? 'Close' : 'Menu'; };
+  let menuY = 0;
+  if (mb) mb.onclick = () => { const o = !document.body.classList.contains('menu-open'); if (o) menuY = scrollY; document.body.classList.toggle('menu-open', o); document.documentElement.classList.toggle('menu-open', o); if (!o) scrollTo({ top: menuY, behavior: 'instant' }); mb.setAttribute('aria-expanded', o); mb.textContent = o ? 'Close' : 'Menu'; };
   $$('.nav > li > button').forEach(b => b.onclick = () => { if (innerWidth > 1023) return; const li = b.parentElement, o = li.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) mb.click(); });
 
@@ -127,5 +128,24 @@ window.HGC = Object.assign({ endpoint: '', email: 'admin@haverhillgc.co.uk', pho
   fetch('content.json?' + Math.floor(Date.now() / 60000), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(c => {
     if (!c || !c.text) return;
     document.querySelectorAll('[data-t]').forEach(el => { const v = c.text[el.dataset.t]; if (typeof v === 'string' && v.trim()) el.textContent = v; });
+  }).catch(() => {});
+})();
+
+/* ---- menu edited in the admin (menu.json with custom: true): rebuild the sections between Home and Contact ---- */
+(() => {
+  const nav = document.getElementById('nav'); if (!nav) return;
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const safe = h => /^(https?:\/\/|[\w.-]+\.html(#[\w-]*)?(\?[\w=&-]*)?$|#)/.test(String(h || '')) ? h : '#';
+  const ext = h => /^https?:/.test(h) ? ' target="_blank" rel="noopener"' : '';
+  fetch('menu.json?' + Math.floor(Date.now() / 60000), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(m => {
+    if (!m || !m.custom || !Array.isArray(m.groups)) return;
+    const here = location.pathname.split('/').pop() || 'index.html';
+    const html = m.groups.filter(g => !g.hidden && (g.items || []).length).map(g => { const i = g.intro || {};
+      return `<li class="${g.items.some(x => x.href === here) ? 'on' : ''}"><button type="button" aria-expanded="false">${esc(g.title)}</button><div class="dd"><div class="mega">
+        <div class="mega-intro">${i.img ? `<img src="img/${esc(i.img)}" alt="" loading="lazy">` : ''}<div><h3>${esc(i.heading || g.title)}</h3><p>${esc(i.text || '')}</p>${i.cta && i.href ? `<a class="btn pri sm" href="${esc(safe(i.href))}"${ext(i.href)}>${esc(i.cta)}</a>` : ''}</div></div>
+        <div class="mega-links">${g.items.filter(x => !x.hidden).map(x => `<a href="${esc(safe(x.href))}"${ext(x.href)}>${esc(x.label)}<small>${esc(x.desc || '')}</small></a>`).join('')}</div></div></div></li>`; }).join('');
+    const lis = [...nav.children], first = lis[0], last = lis[lis.length - 1];   // Home and Contact stay
+    lis.slice(1, -1).forEach(li => li.remove()); first.insertAdjacentHTML('afterend', html);
+    nav.querySelectorAll(':scope > li > button').forEach(b => b.onclick = () => { if (innerWidth > 1023) return; const li = b.parentElement, o = li.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
   }).catch(() => {});
 })();

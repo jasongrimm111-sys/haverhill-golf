@@ -1,0 +1,180 @@
+{
+ "custom": false,
+ "groups": [
+  {
+   "title": "Play",
+   "hidden": false,
+   "intro": {
+    "img": "holes/hole-11-1.jpg",
+    "heading": "Play Haverhill",
+    "text": "Eighteen holes of mature parkland across two valleys, with the River Stour guarding the back nine.",
+    "cta": "Book a tee time",
+    "href": "https://haverhill.hub.clubv1.com/visitors/booking"
+   },
+   "items": [
+    {
+     "href": "visitors.html",
+     "label": "Visitors & green fees",
+     "desc": "Seasonal rates and online booking"
+    },
+    {
+     "href": "course.html",
+     "label": "The course, hole by hole",
+     "desc": "Photography and flyovers of all eighteen holes"
+    },
+    {
+     "href": "scorecard.html",
+     "label": "Scorecard",
+     "desc": "Yardages and stroke index for every tee"
+    },
+    {
+     "href": "handicap.html",
+     "label": "Course handicap",
+     "desc": "Calculator and official slope tables"
+    },
+    {
+     "href": "practice.html",
+     "label": "Practice facilities",
+     "desc": "Range, chipping and putting greens"
+    },
+    {
+     "href": "visitors.html#opens",
+     "label": "Open competitions",
+     "desc": "Compete at Haverhill"
+    }
+   ]
+  },
+  {
+   "title": "Membership",
+   "hidden": false,
+   "intro": {
+    "img": "course-8.jpg",
+    "heading": "Membership",
+    "text": "A welcoming, member-owned club with a full competition calendar and reciprocal golf at more than forty clubs.",
+    "cta": "Apply online",
+    "href": "apply.html"
+   },
+   "items": [
+    {
+     "href": "membership.html",
+     "label": "Why join",
+     "desc": "The benefits of membership"
+    },
+    {
+     "href": "membership.html#categories",
+     "label": "Membership categories",
+     "desc": "Options for every golfer and lifestyle"
+    },
+    {
+     "href": "apply.html",
+     "label": "Apply online",
+     "desc": "Begin your application"
+    }
+   ]
+  },
+  {
+   "title": "Lessons",
+   "hidden": false,
+   "intro": {
+    "img": "swing-studio.jpg",
+    "heading": "Improve your game",
+    "text": "Personal coaching, launch-monitor analysis and custom fitting for golfers of every standard.",
+    "cta": "Book a lesson",
+    "href": "https://www.ollierushgolf.co.uk/booking/consumer?catTypeId=1562"
+   },
+   "items": [
+    {
+     "href": "lessons.html",
+     "label": "Lessons with Ollie Rush",
+     "desc": "Coaching with our Head PGA Professional"
+    },
+    {
+     "href": "swing-studio.html",
+     "label": "Swing Studio",
+     "desc": "Indoor Performance Centre and custom fitting"
+    },
+    {
+     "href": "https://www.ollierushgolf.co.uk/shop",
+     "label": "Pro Shop",
+     "desc": "Equipment, clothing and accessories"
+    }
+   ]
+  },
+  {
+   "title": "Clubhouse",
+   "hidden": false,
+   "intro": {
+    "img": "clubhouse.jpg",
+    "heading": "The clubhouse",
+    "text": "Relaxed dining, private functions and society days, with views across the course.",
+    "cta": "Make an enquiry",
+    "href": "contact.html"
+   },
+   "items": [
+    {
+     "href": "clubhouse.html",
+     "label": "Clubhouse & dining",
+     "desc": "Food, drink and the south-facing terrace"
+    },
+    {
+     "href": "societies.html",
+     "label": "Societies & golf days",
+     "desc": "Tailored days for up to 120 golfers"
+    },
+    {
+     "href": "meetings.html",
+     "label": "Meetings & conferences",
+     "desc": "Rooms overlooking the course"
+    },
+    {
+     "href": "celebrations.html",
+     "label": "Private functions",
+     "desc": "Celebrations and wedding receptions"
+    },
+    {
+     "href": "wakes.html",
+     "label": "Celebrations of life",
+     "desc": "Wakes for up to 100 guests"
+    }
+   ]
+  },
+  {
+   "title": "The club",
+   "hidden": false,
+   "intro": {
+    "img": "course-1.jpg",
+    "heading": "Haverhill Golf Club",
+    "text": "Member-owned since 1982 and proud of its place in the community, the county and beyond.",
+    "cta": "Our story",
+    "href": "about.html"
+   },
+   "items": [
+    {
+     "href": "about.html",
+     "label": "About & history",
+     "desc": "From nine holes in 1976 to the present day"
+    },
+    {
+     "href": "gallery.html",
+     "label": "Gallery",
+     "desc": "The course through the seasons"
+    },
+    {
+     "href": "sponsors.html",
+     "label": "Sponsors",
+     "desc": "The businesses who support the club"
+    },
+    {
+     "href": "safeguarding.html",
+     "label": "Safeguarding",
+     "desc": "Welfare officers and policies"
+    },
+    {
+     "href": "https://haverhill.hub.clubv1.com/",
+     "label": "Members’ area",
+     "desc": "Tee times, competitions and course status"
+    }
+   ]
+  }
+ ]
+}

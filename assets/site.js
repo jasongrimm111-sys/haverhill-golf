@@ -7,7 +7,7 @@ window.HGC = Object.assign({ endpoint: '', email: 'admin@haverhillgc.co.uk', pho
   // ---- menu ----
   const mb = $('.menu-btn');
   if (mb) mb.onclick = () => { const o = document.body.classList.toggle('menu-open'); mb.setAttribute('aria-expanded', o); mb.textContent = o ? 'Close' : 'Menu'; };
-  $$('.nav > li > button').forEach(b => b.onclick = () => { if (innerWidth > 1100) return; const li = b.parentElement, o = li.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
+  $$('.nav > li > button').forEach(b => b.onclick = () => { if (innerWidth > 1320) return; const li = b.parentElement, o = li.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) mb.click(); });
 
   // ---- tees (course guide and scorecard share the choice) ----

@@ -97,3 +97,26 @@ window.HGC = Object.assign({ endpoint: '', email: 'admin@haverhillgc.co.uk', pho
   // ---- year in footer ----
   $$('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
 })();
+
+/* ---- enquiries and applications (2026-11-30) ----
+   Contact form: the category comes from ?topic= (e.g. contact.html?topic=society) and shows that category's extra questions;
+   a chat carried over from "Ask the club" is attached. Application form: membership type first, then its options;
+   a date of birth suggests the type. */
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const cf = $('form[data-send="contact"] select[name="topic"]');
+  if (cf) { const f = cf.form, q = new URLSearchParams(location.search), t = q.get('topic');
+    if (t && [...cf.options].some(o => o.value === t)) cf.value = t;
+    const extras = () => $$('.topic-extra', f).forEach(x => { const on = x.dataset.for.split(' ').includes(cf.value); x.hidden = !on; });
+    cf.addEventListener('change', extras); extras();
+    if (q.get('from') === 'chat') { try { const c = sessionStorage.getItem('hgc-chat'); if (c) { f.chat.value = c; const n = document.createElement('p'); n.className = 'note small'; n.textContent = 'Your conversation with “Ask the club” will be included with your enquiry.'; f.prepend(n); } } catch (e) {} }
+    if (t || q.get('from')) setTimeout(() => { const first = $('input[name=firstName]', f); if (first && innerWidth > 1023) first.focus({ preventScroll: true }); }, 400); }
+  const ap = $('.apply-form');
+  if (ap) { const mo = $('.mopts', ap), hint = $('.hint-age', ap);
+    const pick = () => { const v = ($('input[name=mtype]:checked', ap) || {}).value; mo.hidden = !v;
+      $$('.mopts .opts', ap).forEach(o => { const on = o.dataset.type === v; o.hidden = !on; if (!on) $$('input', o).forEach(i => { i.checked = false; }); }); };
+    $$('input[name=mtype]', ap).forEach(r => r.addEventListener('change', pick)); pick();
+    const dob = $('input[name=dob]', ap); if (dob) dob.addEventListener('change', () => { const d = new Date(dob.value); if (isNaN(d)) return; const age = Math.floor((Date.now() - d) / 31557600000);
+      const type = age < 18 ? 'Junior' : age <= 29 ? 'Young adult' : 'Full'; hint.hidden = false; hint.textContent = `Based on your date of birth (age ${age}), ${type === 'Full' ? 'full membership' : type.toLowerCase() + ' membership'} applies.`;
+      const r = $(`input[name=mtype][value="${type}"]`, ap); if (r && !$('input[name=mtype]:checked', ap)) { r.checked = true; pick(); } }); }
+})();

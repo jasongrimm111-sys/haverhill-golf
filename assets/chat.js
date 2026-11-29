@@ -73,7 +73,9 @@
     typing.remove(); say('assistant', esc(e.a).replace(/\n/g, '<br>'), acts(e)); log.push({ role: 'assistant', content: e.a });
   }
   // the contact form, inside the chat
-  function contactForm() {
+  // 'Contact the club' opens the website's one contact form, carrying this chat across (user 2026-11-30)
+  function contactForm() { try { sessionStorage.setItem('hgc-chat', log.map(m => (m.role === 'user' ? 'Visitor: ' : 'Assistant: ') + m.content).join('\n')); } catch (e) {} location.href = 'contact.html?topic=general&from=chat#enquire'; }
+  function chatFormOld() {
     if (logEl.querySelector('.chat-form')) { logEl.querySelector('.chat-form input').focus(); return; }
     const f = document.createElement('form'); f.className = 'chat-form'; f.noValidate = true; f.dataset.send = 'contact';
     f.innerHTML = `<b>Contact the club</b><span>We’ll send your message, and our chat so far, to the team at Haverhill Golf Club.</span>

@@ -17,9 +17,10 @@
   const label = el => (el.dataset.label || el.name || 'This field');
   const msgFor = { required: el => el.type === 'checkbox' ? 'Please tick to confirm.' : el.tagName === 'SELECT' ? `Please choose ${label(el).toLowerCase()}.` : `Please enter your ${label(el).toLowerCase()}.` };
   async function check(el, form, final) {
+    if (el.closest('[hidden]')) return null;   // questions that don't apply to this enquiry
     const v = (el.value || '').trim(), t = el.dataset.validate;
     if (el.type === 'radio') return null;
-    if (el.required && (el.type === 'checkbox' ? !el.checked : !v)) return msgFor.required(el);
+    if ((el.required || el.hasAttribute('data-req')) && (el.type === 'checkbox' ? !el.checked : !v)) return msgFor.required(el);
     if (!v) return null;
     if (t === 'email' || el.type === 'email' && t !== 'email-confirm') {
       if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(v)) return 'Please enter a valid email address, like name@example.com.';
@@ -38,7 +39,7 @@
   }
   const show = (el, msg) => { const box = el.closest('label') || el.parentElement; let e = box.querySelector(':scope > .err'); if (!msg) { if (e) e.remove(); el.removeAttribute('aria-invalid'); box.classList.remove('bad'); return; }
     if (!e) { e = document.createElement('span'); e.className = 'err'; e.id = 'err-' + Math.random().toString(36).slice(2, 8); box.appendChild(e); } e.textContent = msg; el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', e.id); box.classList.add('bad'); };
-  const groupMsg = (form, final) => { let first = null; $$('[data-group]', form).forEach(g => { const name = g.dataset.group, picked = $(`input[name="${name}"]:checked`, form); let e = g.querySelector(':scope > .err.grp');
+  const groupMsg = (form, final) => { let first = null; $$('[data-group]', form).forEach(g => { if (g.hidden || g.closest('[hidden]')) return; const name = g.dataset.group, picked = $(`input[name="${name}"]:checked`, form); let e = g.querySelector(':scope > .err.grp');
       if (picked || !final) { if (e) e.remove(); return; } if (!e) { e = document.createElement('span'); e.className = 'err grp'; g.prepend(e); } e.textContent = `Please choose a ${String(g.dataset.label || name).toLowerCase()}.`; first = first || g; }); return first; };
   window.HGCValidate = async form => { let first = null;
     for (const el of $$('input,select,textarea', form)) { if (el.closest('.hp') || el.type === 'hidden') continue; const m = await check(el, form, true); show(el, m); if (m && !first) first = el; }

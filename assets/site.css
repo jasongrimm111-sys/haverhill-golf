@@ -493,3 +493,27 @@ label.f.bad .inp,label.f.bad select.inp{border-color:#b0412c;background:#fff8f6}
 @media (max-width:760px){.quotes.two{grid-template-columns:minmax(0,1fr)}}
 .btn{white-space:nowrap}
 @media (max-width:560px){.cta-band{padding:34px 22px}.cta-band .btns{width:100%}.cta-band .btns .btn,.hero .btns .btn{flex:1 1 100%}.btns .btn{max-width:100%}}
+
+/* enquiries and applications (2026-11-30) */
+[hidden]{display:none!important}
+.enq-panel{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;padding:40px;border:1px solid var(--line);background:var(--paper)}
+.enq-panel h2{margin:0 0 6px}.enq-panel p{margin:0;max-width:620px}
+.topic-extra{display:grid;gap:16px;padding:18px;border-left:2px solid var(--gold);background:var(--paper)}
+.step{display:block;font:500 11.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+.mtypes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+@media (max-width:700px){.mtypes{grid-template-columns:minmax(0,1fr)}}
+.chk.radio.mtype{align-items:flex-start;padding:16px}
+.chk.radio.mtype span b{display:block;font:400 1.25rem var(--serif)}.chk.radio.mtype span small{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
+.chk.radio.mtype:has(input:checked) span small{color:#cfdcd3}
+.mopts .opts{margin-top:4px}
+.hint-age{margin:10px 0 0}
+
+/* form labels: the label and its (optional) note on one line, the box beneath */
+label.f{display:flex;flex-wrap:wrap;align-items:baseline;column-gap:6px;row-gap:6px}
+label.f>.inp,label.f>select,label.f>textarea,label.f>.err{flex:1 1 100%;min-width:0}
+label.f small{font-weight:400}
+
+label.f{align-content:flex-start}
+.row2,.row3{align-items:start}
+.apply-form>fieldset:nth-of-type(4),.apply-form>fieldset:nth-of-type(5){grid-column:1/-1}
+.mtypes{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}

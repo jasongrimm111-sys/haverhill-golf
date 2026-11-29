@@ -266,3 +266,84 @@ legend{font-weight:700;color:var(--forest);padding:0 6px}
 @media (max-width:360px){.brand b{font-size:15px}}
 
 body.menu-open .hgc-chat{display:none}
+
+/* the logo: crest and name are one link to home, no hover colour change */
+.brand,.brand:hover,.brand:focus,.brand:visited{color:#fff;text-decoration:none}
+.brand:hover b,.brand:hover small{color:inherit}.brand:hover small{color:var(--gold-2)}
+.brand img,.brand span{cursor:pointer}
+
+/* ===== Exclusive look (2026-11-29): private-members'-club feel. Overrides the base styles above. ===== */
+:root{--forest:#0e271e;--forest-2:#17382b;--fairway:#2b5a40;--cream:#f5f1e8;--paper:#fbf8f2;--ink:#1a2420;--muted:#5f6a63;--line:#ddd5c4;
+  --gold:#a8865a;--gold-2:#c9a979;--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"Jost","Inter",system-ui,sans-serif;--r:4px;--shadow:none;--hdr:88px}
+body{font:400 17px/1.75 var(--sans);letter-spacing:.005em}
+h1,h2,h3,h4{font-weight:500;letter-spacing:0}
+h1{font-size:clamp(2.6rem,6vw,4.6rem);line-height:1.04}
+h2{font-size:clamp(2rem,3.8vw,3rem);line-height:1.08}
+h3{font-size:1.6rem}
+.eyebrow{font:500 11.5px/1.4 var(--sans);letter-spacing:.32em;color:var(--gold);display:flex;align-items:center;gap:14px}
+.eyebrow::before{content:"";width:34px;height:1px;background:currentColor;opacity:.7}
+.lead{font-size:1.12rem;line-height:1.8}
+/* header: crest bigger and the name tight beside it */
+.hdr{background:var(--forest);border-bottom:1px solid rgba(201,169,121,.35)}
+.brand{gap:10px}
+.brand img{width:64px;height:64px}
+.brand b{font:500 25px/1 var(--serif);letter-spacing:.01em}
+.brand small{font:500 10px/1.6 var(--sans);letter-spacing:.3em;margin-top:3px}
+.nav>li>a,.nav>li>button{font:500 12.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;padding:10px 13px;border-radius:0}
+.nav>li>a:hover,.nav>li>button:hover,.nav>li.on>a,.nav>li.on>button{background:none;color:var(--gold-2)}
+.nav .dd{border-radius:2px;border-top:2px solid var(--gold);box-shadow:0 18px 40px rgba(0,0,0,.18)}
+.nav .dd a{font:400 15.5px var(--sans);letter-spacing:.01em;border-radius:0}
+/* buttons: slim and square */
+.btn{border-radius:0;padding:14px 26px;font:500 12.5px/1.2 var(--sans);letter-spacing:.2em;text-transform:uppercase;border-width:1px}
+.btn.pri{background:var(--gold);border-color:var(--gold);color:#fff}.btn.pri:hover{background:#8f6f45;border-color:#8f6f45;color:#fff}
+.btn.sm{padding:10px 16px;font-size:11.5px}
+.hdr .cta .btn{padding:11px 18px;font-size:11.5px}
+/* hero: taller, centred, quieter overlay */
+.hero{min-height:min(94vh,860px);align-items:center;text-align:center}
+.hero::after{background:linear-gradient(180deg,rgba(8,22,16,.45) 0%,rgba(8,22,16,.30) 40%,rgba(8,22,16,.72) 100%)}
+.hero .wrap{padding:120px 20px 110px}
+.hero h1,.hero .lead{margin-left:auto;margin-right:auto}.hero .lead{max-width:660px}
+.hero .eyebrow{justify-content:center}.hero .eyebrow::after{content:"";width:34px;height:1px;background:currentColor;opacity:.7}
+.hero .btns{justify-content:center}
+.page-hero .wrap{padding:120px 20px 76px}
+.page-hero img.bg{opacity:.34}
+.page-hero h1{max-width:900px}
+/* sections, cards and tiles: hairlines, no shadows, more space */
+.sec{padding:110px 0}.sec.tight{padding:72px 0}
+.sec.alt{background:var(--paper);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.card{border-radius:var(--r);box-shadow:none;padding:32px;background:var(--paper)}
+.card h3{font-size:1.55rem}
+.tile{border-radius:var(--r);min-height:340px}
+.tile h3{font-size:1.9rem}
+.tile span.go{font:500 11.5px var(--sans);letter-spacing:.22em;text-transform:uppercase}
+.split img{border-radius:var(--r);box-shadow:none}
+.facts b{font:500 40px/1 var(--serif)}
+.facts div{border-radius:var(--r)}
+.status{background:var(--forest-2);border-bottom:0;color:#d8e2db}.status b{color:#fff}.status a{color:var(--gold-2)}.status .muted{color:#9fb3a7}
+.dot{background:var(--gold-2);box-shadow:0 0 0 4px rgba(201,169,121,.18)}
+.quote{border-radius:var(--r);padding:34px}.quote p{font:400 1.25rem/1.55 var(--serif);font-style:italic}
+.quote::before{color:var(--gold)}
+.cta-band{border-radius:var(--r);background:var(--forest);border:1px solid rgba(201,169,121,.35);padding:56px}
+.cta-band h2{font-size:clamp(1.8rem,3vw,2.4rem)}
+.tbl-wrap{border-radius:var(--r)}.tbl thead th{background:var(--forest);letter-spacing:.14em;text-transform:uppercase;font:500 11.5px var(--sans)}
+.fee-row b,.price{font:500 26px var(--serif)}
+.seg{border-radius:0}.seg button{border-radius:0;font:500 12px var(--sans);letter-spacing:.14em;text-transform:uppercase}
+.tee-pick button{border-radius:0;font:500 12.5px var(--sans);letter-spacing:.06em}
+.holes-nav a{border-radius:0;font:500 18px var(--serif)}
+.hole .pics,.video{border-radius:var(--r)}
+.hole .num{font-size:84px;color:var(--gold)}
+.inp,textarea.inp,select.inp{border-radius:2px;border-width:1px}
+fieldset{border-radius:var(--r)}
+.ftr{background:#0a1d16}.ftr h4{font:500 11.5px var(--sans);letter-spacing:.26em;color:var(--gold-2)}
+.chat-fab{border-radius:0;border-width:1px;font:500 12.5px var(--sans);letter-spacing:.18em;text-transform:uppercase}
+.chat-panel{border-radius:4px}.chat-head b{font:500 21px var(--serif)}
+.chat-act,.chat-sugg button{border-radius:0}
+@media (max-width:1100px){.nav>li>a,.nav>li>button{font-size:14px}}
+@media (max-width:560px){.brand img{width:52px;height:52px}.brand b{font-size:21px}:root{--hdr:76px}.hero .wrap{padding:90px 20px 80px}.sec{padding:76px 0}}
+.nav>li>a,.nav>li>button{white-space:nowrap}
+.hero .eyebrow{color:#efe2c8}
+.hero h1,.hero .lead,.hero .eyebrow{text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.hero::after{background:radial-gradient(ellipse at center,rgba(8,22,16,.55) 0%,rgba(8,22,16,.35) 55%,rgba(8,22,16,.6) 100%)}
+@media (max-width:1240px) and (min-width:1101px){.nav>li>a,.nav>li>button{padding:10px 9px;letter-spacing:.14em}.brand b{font-size:22px}}
+@media (max-width:560px){.brand{gap:8px}.brand img{width:46px;height:46px}.brand b{font-size:19px}.hdr .wrap{gap:8px;padding:0 14px}.hdr .cta .btn{padding:9px 11px;letter-spacing:.1em;font-size:11px}.menu-btn{padding:7px 9px;font-size:13px}}
+@media (max-width:380px){.brand b{font-size:16px}.brand img{width:40px;height:40px}}

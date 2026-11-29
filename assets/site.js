@@ -1,0 +1,81 @@
+/* Haverhill Golf Club: page behaviour (menu, tees, hole photos, flyover videos, handicap calculator, forms, gallery). */
+window.HGC = Object.assign({ endpoint: '', email: 'admin@haverhillgc.co.uk', phone: '01440 761951' }, window.HGC || {});
+(() => {
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const store = { get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} } };
+
+  // ---- menu ----
+  const mb = $('.menu-btn');
+  if (mb) mb.onclick = () => { const o = document.body.classList.toggle('menu-open'); mb.setAttribute('aria-expanded', o); mb.textContent = o ? 'Close' : 'Menu'; };
+  $$('.nav > li > button').forEach(b => b.onclick = () => { if (innerWidth > 1100) return; const li = b.parentElement, o = li.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
+  addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) mb.click(); });
+
+  // ---- tees (course guide and scorecard share the choice) ----
+  const C = window.HGC_COURSE;
+  const teePickers = $$('[data-tees]');
+  if (C && teePickers.length) {
+    const set = i => {
+      store.set('hgc-tee', i);
+      teePickers.forEach(p => $$('button', p).forEach(b => b.classList.toggle('on', +b.dataset.tee === i)));
+      const t = C.tees[i];
+      $$('[data-hole]').forEach(el => { const h = t.holes[+el.dataset.hole - 1]; if (!h) return; $('[data-v=yards]', el).textContent = h.yards; $('[data-v=par]', el).textContent = h.par; $('[data-v=si]', el).textContent = h.si; });
+      const sc = $('#scorecard'); if (sc) drawScorecard(sc, t);
+      $$('[data-tee-name]').forEach(el => el.textContent = t.name);
+    };
+    teePickers.forEach(p => $$('button', p).forEach(b => b.onclick = () => set(+b.dataset.tee)));
+    const saved = +store.get('hgc-tee'); set(saved >= 0 && saved < C.tees.length ? saved : 0);
+  }
+  function drawScorecard(el, t) {
+    const row = h => `<tr><td>${h.n}</td><td class="n">${h.yards}</td><td class="${h.par === 3 ? 'par3' : ''}">${h.par}</td><td>${h.si}</td></tr>`;
+    const sum = (a, b, l) => { const hs = t.holes.slice(a, b); return `<tr class="sum"><td>${l}</td><td class="n">${hs.reduce((x, h) => x + h.yards, 0).toLocaleString('en-GB')}</td><td>${hs.reduce((x, h) => x + h.par, 0)}</td><td></td></tr>`; };
+    el.innerHTML = `<p class="muted" style="margin:0 0 12px">Course rating <b>${t.rating}</b> · Slope <b>${t.slope}</b> · Par <b>${t.par}</b> · ${t.yards.toLocaleString('en-GB')} yards</p>
+      <div class="grid g2"><div class="tbl-wrap"><table class="tbl sc"><thead><tr><th>Hole</th><th class="n">Yards</th><th>Par</th><th>SI</th></tr></thead><tbody>${t.holes.slice(0, 9).map(row).join('')}${sum(0, 9, 'Out')}</tbody></table></div>
+      <div class="tbl-wrap"><table class="tbl sc"><thead><tr><th>Hole</th><th class="n">Yards</th><th>Par</th><th>SI</th></tr></thead><tbody>${t.holes.slice(9).map(row).join('')}${sum(9, 18, 'In')}${sum(0, 18, 'Total')}</tbody></table></div></div>`;
+  }
+
+  // ---- hole photos ----
+  $$('.pics').forEach(p => { const imgs = $$('img', p); if (imgs.length < 2) return; const dots = document.createElement('div'); dots.className = 'pp';
+    dots.innerHTML = imgs.map((_, i) => `<button type="button" aria-label="Photo ${i + 1}" class="${i ? '' : 'on'}"></button>`).join(''); p.appendChild(dots);
+    const show = i => { imgs.forEach((im, k) => im.classList.toggle('on', k === i)); $$('button', dots).forEach((b, k) => b.classList.toggle('on', k === i)); p.dataset.i = i; };
+    $$('button', dots).forEach((b, i) => b.onclick = () => show(i)); });
+
+  // ---- flyover videos: only load YouTube when asked (no cookies until then) ----
+  $$('.video button[data-yt]').forEach(b => b.onclick = () => { const f = document.createElement('iframe'); f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.yt}?autoplay=1&rel=0`; f.title = b.dataset.title || 'Hole flyover'; f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true; b.replaceWith(f); });
+
+  // ---- green fees: summer / winter ----
+  $$('[data-season]').forEach(seg => $$('button', seg).forEach(b => b.onclick = () => { $$('button', seg).forEach(x => x.classList.toggle('on', x === b)); $$('[data-s]').forEach(el => el.textContent = el.dataset[b.dataset.v]); }));
+
+  // ---- course handicap calculator (World Handicap System: Handicap Index × Slope ÷ 113 + (Course Rating − Par)) ----
+  const calc = $('#hcCalc');
+  if (calc && window.HGC_SLOPE) { const go = () => { const raw = $('#hcI', calc).value.trim().replace(',', '.'), t = window.HGC_SLOPE[$('#hcT', calc).value], out = $('#hcOut');
+      const hi = /^\+/.test(raw) ? -parseFloat(raw.slice(1)) : parseFloat(raw);
+      if (!raw || isNaN(hi) || hi < -10 || hi > 54) { out.innerHTML = '<span class="muted">Enter your Handicap Index (0 to 54; a plus handicap like +2.1 works too).</span>'; return; }
+      const ch = Math.round(hi * t.slope / 113 + (t.rating - t.par));
+      out.innerHTML = `Your Course Handicap from the ${t.name} tees<b>${ch < 0 ? '+' + (-ch) : ch}</b><span class="small muted">Rating ${t.rating}, slope ${t.slope}, par ${t.par}. Your playing handicap may be a percentage of this, depending on the competition format.</span>`; };
+    $$('input,select', calc).forEach(x => x.oninput = go); calc.onsubmit = e => { e.preventDefault(); go(); }; go(); }
+
+  // ---- forms: send to the club (through the website's small server when it's switched on, otherwise by email) ----
+  $$('form[data-send]').forEach(f => f.onsubmit = async e => {
+    e.preventDefault(); const msg = $('.form-msg', f), btn = $('button[type=submit]', f);
+    if ($('.hp input', f) && $('.hp input', f).value) return;   // a robot filled the hidden box
+    const data = {}; new FormData(f).forEach((v, k) => { if (k === 'website') return; data[k] = data[k] ? [].concat(data[k], v) : v; });
+    const kind = f.dataset.send, subject = f.dataset.subject || 'Website enquiry';
+    const text = Object.entries(data).map(([k, v]) => `${(f.querySelector(`[name="${k}"]`) || {}).dataset?.label || k}: ${[].concat(v).join(', ')}`).join('\n');
+    msg.className = 'form-msg'; btn.disabled = true;
+    if (HGC.endpoint) { try {
+        const r = await fetch(HGC.endpoint.replace(/\/$/, '') + '/' + kind, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ subject, fields: data, page: location.pathname }) });
+        const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'not sent');
+        msg.textContent = f.dataset.ok || 'Thank you. Your message has been sent to the club, and we’ll reply as soon as we can.'; msg.className = 'form-msg ok'; f.reset(); btn.disabled = false; return;
+      } catch (err) { /* fall back to email below */ } }
+    location.href = `mailto:${HGC.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
+    msg.textContent = `Your email app should open with your message ready to send to ${HGC.email}. If it doesn’t, please email or call us on ${HGC.phone}.`; msg.className = 'form-msg ok'; btn.disabled = false;
+  });
+
+  // ---- gallery lightbox ----
+  const lb = $('.lightbox');
+  if (lb) { $$('.gallery a').forEach(a => a.onclick = e => { e.preventDefault(); $('img', lb).src = a.href; $('img', lb).alt = $('img', a).alt; lb.classList.add('on'); $('button', lb).focus(); });
+    lb.onclick = e => { if (e.target !== $('img', lb)) lb.classList.remove('on'); }; addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); }); }
+
+  // ---- year in footer ----
+  $$('[data-year]').forEach(el => el.textContent = new Date().getFullYear());
+})();

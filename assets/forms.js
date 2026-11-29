@@ -44,6 +44,7 @@
   window.HGCValidate = async form => { let first = null;
     for (const el of $$('input,select,textarea', form)) { if (el.closest('.hp') || el.type === 'hidden') continue; const m = await check(el, form, true); show(el, m); if (m && !first) first = el; }
     const g = groupMsg(form, true); if (!first && g) first = g;
+    if (first && first.classList && first.classList.contains('dp-value')) first = first.nextElementSibling.querySelector ? (first.nextElementSibling.querySelector('select') || first.nextElementSibling) : first.nextElementSibling;
     if (first) { first.scrollIntoView({ behavior: 'smooth', block: 'center' }); if (first.focus) setTimeout(() => first.focus({ preventScroll: true }), 300); return false; } return true; };
   // check as people go: when they leave a field, and again as they correct it
   document.addEventListener('focusout', async e => { const el = e.target, f = el.closest && el.closest('form[data-send]'); if (!f || !/INPUT|SELECT|TEXTAREA/.test(el.tagName) || el.type === 'radio' || el.closest('.hp')) return; if (!el.value && el.type !== 'checkbox') return; show(el, await check(el, f, false)); });

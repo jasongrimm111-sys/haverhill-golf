@@ -6,7 +6,7 @@ window.HGC = Object.assign({ endpoint: '', email: 'admin@haverhillgc.co.uk', pho
 
   // ---- menu ----
   const mb = $('.menu-btn');
-  if (mb) mb.onclick = () => { const o = document.body.classList.toggle('menu-open'); mb.setAttribute('aria-expanded', o); mb.textContent = o ? 'Close' : 'Menu'; };
+  if (mb) mb.onclick = () => { const o = document.body.classList.toggle('menu-open'); document.documentElement.classList.toggle('menu-open', o); if (o) scrollTo(0, scrollY); mb.setAttribute('aria-expanded', o); mb.textContent = o ? 'Close' : 'Menu'; };
   $$('.nav > li > button').forEach(b => b.onclick = () => { if (innerWidth > 1023) return; const li = b.parentElement, o = li.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) mb.click(); });
 
@@ -119,4 +119,13 @@ window.HGC = Object.assign({ endpoint: '', email: 'admin@haverhillgc.co.uk', pho
     const dob = $('input[name=dob]', ap); if (dob) dob.addEventListener('change', () => { const d = new Date(dob.value); if (isNaN(d)) return; const age = Math.floor((Date.now() - d) / 31557600000);
       const type = age < 18 ? 'Junior' : age <= 29 ? 'Young adult' : 'Full'; hint.hidden = false; hint.textContent = `Based on your date of birth (age ${age}), ${type === 'Full' ? 'full membership' : type.toLowerCase() + ' membership'} applies.`;
       const r = $(`input[name=mtype][value="${type}"]`, ap); if (r && !$('input[name=mtype]:checked', ap)) { r.checked = true; pick(); } }); }
+})();
+
+/* ---- text edited in the admin (content.json): applied as plain text to the tagged headings and paragraphs ---- */
+(() => {
+  if (!document.querySelector('[data-t]')) return;
+  fetch('content.json?' + Math.floor(Date.now() / 60000), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(c => {
+    if (!c || !c.text) return;
+    document.querySelectorAll('[data-t]').forEach(el => { const v = c.text[el.dataset.t]; if (typeof v === 'string' && v.trim()) el.textContent = v; });
+  }).catch(() => {});
 })();

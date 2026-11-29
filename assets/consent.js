@@ -11,7 +11,7 @@
   const set = v => { try { localStorage.setItem(KEY, v); } catch (e) {} };
   let loaded = false;
   function load() {
-    if (loaded || !H.gtm) return; loaded = true;
+    if (loaded || !H.gtm || /enquiry.html$/.test(location.pathname)) return; loaded = true;   // never on the private conversation page: its link key must not reach analytics
     gtag('consent', 'update', { analytics_storage: 'granted' });
     window.dataLayer.push({ 'gtm.start': Date.now(), event: 'gtm.js' });
     const s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtm.js?id=' + encodeURIComponent(H.gtm); document.head.appendChild(s);

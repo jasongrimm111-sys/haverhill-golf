@@ -10,7 +10,7 @@
 <link rel="icon" href="img/crest.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261129r">
+<link rel="stylesheet" href="assets/site.css?v=20261129z">
 
 </head>
 <body>
@@ -34,30 +34,54 @@
 <main id="main">
 
 <section class="page-hero"><img class="bg" src="img/course-10.jpg" alt=""><div class="wrap"><p class="crumbs"><a href="membership.html">Membership</a> › Apply online</p><p class="eyebrow">Membership</p><h1>Apply for membership</h1><p class="lead">Complete the form below and the club will contact you regarding your membership.</p></div></section>
-<section class="sec tight"><div class="wrap" style="max-width:900px">
-<p>I wish to apply for membership of Haverhill Golf Club. I understand that completing this form does not constitute acceptance on behalf of the Club: it is for record purposes only. If any of my personal details change, it is my responsibility to tell the Club. I agree to be bound by the rules of the Club, which are amended from time to time. This application will serve as a contract between me and the Club for one year and any subsequent renewal subscriptions.</p>
-<form class="form card" data-send="apply" data-subject="Membership application" data-ok="Thank you for applying. The club has your application and will be in touch about your membership.">
+<section class="sec tight"><div class="wrap">
+<p class="prose" style="margin-bottom:28px">I wish to apply for membership of Haverhill Golf Club. I understand that completing this form does not constitute acceptance on behalf of the Club: it is for record purposes only. If any of my personal details change, it is my responsibility to tell the Club. I agree to be bound by the rules of the Club, which are amended from time to time. This application will serve as a contract between me and the Club for one year and any subsequent renewal subscriptions.</p>
+<form class="form apply-form" data-send="apply" data-subject="Membership application" data-ok="Thank you for your application. The club has received it and will be in touch about your membership." novalidate>
+  <p class="form-note">Fields marked <span class="req">*</span> are required.</p>
   <fieldset><legend>Your details</legend><div class="form">
-    <div class="row2"><label class="f">Full name<input class="inp" name="name" data-label="Name" required autocomplete="name"></label><label class="f">Date of birth<input class="inp" name="dob" data-label="Date of birth" type="date" required></label></div>
-    <label class="f">Home address<textarea class="inp" name="address" data-label="Home address" rows="3" required autocomplete="street-address"></textarea></label>
-    <div class="row2"><label class="f">Postcode<input class="inp" name="postcode" data-label="Postcode" required autocomplete="postal-code"></label><label class="f">Email<input class="inp" name="email" data-label="Email" type="email" required autocomplete="email"></label></div>
-    <div class="row2"><label class="f">Mobile<input class="inp" name="mobile" data-label="Mobile" type="tel" autocomplete="tel"></label><label class="f">Home phone <small>(optional)</small><input class="inp" name="homePhone" data-label="Home phone" type="tel"></label></div>
-    <div class="row2"><label class="f">Office phone <small>(optional)</small><input class="inp" name="officePhone" data-label="Office phone" type="tel"></label><label class="f">Occupation <small>(optional)</small><input class="inp" name="occupation" data-label="Occupation"></label></div></div></fieldset>
-  <fieldset><legend>Your golf</legend><div class="form"><div class="row2"><label class="f">Most recent club <small>(if any)</small><input class="inp" name="lastClub" data-label="Most recent club"></label><label class="f">Handicap Index <small>(if any)</small><input class="inp" name="handicap" data-label="Handicap"></label></div>
-    <label class="f">CDH number <small>(if you have one)</small><input class="inp" name="cdh" data-label="CDH number"></label></div></fieldset>
-  <fieldset><legend>Category of membership</legend><div class="form">
-    <div><b class="small">Full</b><div class="opts"><label class="chk"><input type="radio" name="category" data-label="Category" value="7 Day" required> 7 Day</label><label class="chk"><input type="radio" name="category" data-label="Category" value="6 Day" required> 6 Day</label><label class="chk"><input type="radio" name="category" data-label="Category" value="5 Day" required> 5 Day</label></div></div>
-    <div><b class="small">Young adult (by age)</b><div class="opts"><label class="chk"><input type="radio" name="category" value="Adult 18–21"> 18–21</label><label class="chk"><input type="radio" name="category" value="Adult 22–25"> 22–25</label><label class="chk"><input type="radio" name="category" value="Adult 26"> 26</label><label class="chk"><input type="radio" name="category" value="Adult 27"> 27</label><label class="chk"><input type="radio" name="category" value="Adult 28"> 28</label><label class="chk"><input type="radio" name="category" value="Adult 29"> 29</label></div></div>
-    <div><b class="small">Junior (by age)</b><div class="opts"><label class="chk"><input type="radio" name="category" value="Junior 5–7"> 5–7</label><label class="chk"><input type="radio" name="category" value="Junior 8–10"> 8–10</label><label class="chk"><input type="radio" name="category" value="Junior 11–13"> 11–13</label><label class="chk"><input type="radio" name="category" value="Junior 14–17"> 14–17</label></div></div>
-    <div><b class="small">Other</b><div class="opts"><label class="chk"><input type="radio" name="category" value="Lifestyle"> Lifestyle</label><label class="chk"><input type="radio" name="category" value="Flexible"> Flexible</label><label class="chk"><input type="radio" name="category" value="Social"> Social</label></div></div>
-    <label class="f">Anything else? <small>(optional: questions, preferred start date, playing partners)</small><textarea class="inp" name="message" data-label="Notes" rows="3"></textarea></label></div></fieldset>
+    <div class="row3"><label class="f">Title<select class="inp" name="title" data-label="Title"><option value="">Select</option><option>Mr</option><option>Mrs</option><option>Miss</option><option>Ms</option><option>Mx</option><option>Dr</option><option>Other</option></select></label>
+      <label class="f">First name <span class="req">*</span><input class="inp" name="firstName" data-label="First name" required autocomplete="given-name" maxlength="60"></label>
+      <label class="f">Last name <span class="req">*</span><input class="inp" name="lastName" data-label="Last name" required autocomplete="family-name" maxlength="60"></label></div>
+    <div class="row3"><label class="f">Date of birth <span class="req">*</span><input class="inp" name="dob" data-label="Date of birth" type="date" required data-validate="dob" autocomplete="bday"></label>
+      <label class="f">Occupation <small>(optional)</small><input class="inp" name="occupation" data-label="Occupation" maxlength="80" autocomplete="organization-title"></label><div></div></div>
+  </div></fieldset>
+  <fieldset><legend>Contact details</legend><div class="form">
+    <div class="row2"><label class="f">Email address <span class="req">*</span><input class="inp" name="email" data-label="Email" type="email" required data-validate="email" autocomplete="email" inputmode="email" maxlength="120"></label>
+      <label class="f">Confirm email address <span class="req">*</span><input class="inp" name="email2" data-label="Confirm email" type="email" required data-validate="email-confirm" autocomplete="email" inputmode="email" maxlength="120"></label></div>
+    <div class="row3"><label class="f">Mobile <span class="req">*</span><input class="inp" name="mobile" data-label="Mobile" type="tel" required data-validate="phone" autocomplete="tel" inputmode="tel" placeholder="07700 900123"></label>
+      <label class="f">Home phone <small>(optional)</small><input class="inp" name="homePhone" data-label="Home phone" type="tel" data-validate="phone" inputmode="tel"></label>
+      <label class="f">Work phone <small>(optional)</small><input class="inp" name="workPhone" data-label="Work phone" type="tel" data-validate="phone" inputmode="tel"></label></div>
+  </div></fieldset>
+  <fieldset><legend>Home address</legend><div class="form">
+    <div class="row2"><label class="f">House name or number <span class="req">*</span><input class="inp" name="house" data-label="House name or number" required autocomplete="address-line1" maxlength="80"></label>
+      <label class="f">Street <span class="req">*</span><input class="inp" name="street" data-label="Street" required autocomplete="address-line2" maxlength="100"></label></div>
+    <label class="f">Address line 2 <small>(optional, e.g. village or area)</small><input class="inp" name="address2" data-label="Address line 2" autocomplete="address-line3" maxlength="100"></label>
+    <div class="row3"><label class="f">Town or city <span class="req">*</span><input class="inp" name="town" data-label="Town or city" required autocomplete="address-level2" maxlength="60"></label>
+      <label class="f">County <small>(optional)</small><input class="inp" name="county" data-label="County" autocomplete="address-level1" maxlength="60"></label>
+      <label class="f">Postcode <span class="req">*</span><input class="inp" name="postcode" data-label="Postcode" required data-validate="postcode" autocomplete="postal-code" maxlength="10" style="text-transform:uppercase"></label></div>
+  </div></fieldset>
+  <fieldset><legend>Your golf</legend><div class="form">
+    <label class="f">Current or most recent club <small>(optional)</small><input class="inp" name="lastClub" data-label="Most recent club" maxlength="100"></label>
+    <div class="row2"><label class="f">Handicap Index <small>(optional)</small><input class="inp" name="handicap" data-label="Handicap Index" data-validate="handicap" inputmode="decimal" placeholder="e.g. 14.2 or +1.5" maxlength="6"></label>
+      <label class="f">England Golf CDH number <small>(optional)</small><input class="inp" name="cdh" data-label="CDH number" data-validate="cdh" inputmode="numeric" maxlength="12"></label></div>
+    <p class="small muted" style="margin:0">Your CDH number is on your England Golf app or your previous club’s records. New to golf? Leave these blank.</p>
+  </div></fieldset>
+  <fieldset><legend>Membership category <span class="req">*</span></legend><div class="form" data-group="category" data-label="Membership category">
+    <div class="cat"><b>Full membership</b><div class="opts"><label class="chk radio"><input type="radio" name="category" data-label="Membership category" value="7 Day" required> <span>7 Day</span></label><label class="chk radio"><input type="radio" name="category" data-label="Membership category" value="6 Day" required> <span>6 Day</span></label><label class="chk radio"><input type="radio" name="category" data-label="Membership category" value="5 Day" required> <span>5 Day</span></label></div></div>
+    <div class="cat"><b>Young adult (by age)</b><div class="opts"><label class="chk radio"><input type="radio" name="category" data-label="Membership category" value="18–21" required> <span>18–21</span></label><label class="chk radio"><input type="radio" name="category" data-label="Membership category" value="22–25" required> <span>22–25</span></label><label class="chk radio"><input type="radio" name="category" data-label="Membership category" value="26" required> <span>26</span></label><label class="chk radio"><input type="radio" name="category" data-label="Membership category" value="27" required> <span>27</span></label><label class="chk radio"><input type="radio" name="category" data-label="Membership category" value="28" required> <span>28</span></label><label class="chk radio"><input type="radio" name="category" data-label="Membership category" value="29" required> <span>29</span></label></div></div>
+    <div class="cat"><b>Junior (by age)</b><div class="opts"><label class="chk radio"><input type="radio" name="category" data-label="Membership category" value="5–7" required> <span>5–7</span></label><label class="chk radio"><input type="radio" name="category" data-label="Membership category" value="8–10" required> <span>8–10</span></label><label class="chk radio"><input type="radio" name="category" data-label="Membership category" value="11–13" required> <span>11–13</span></label><label class="chk radio"><input type="radio" name="category" data-label="Membership category" value="14–17" required> <span>14–17</span></label></div></div>
+    <div class="cat"><b>Other</b><div class="opts"><label class="chk radio"><input type="radio" name="category" data-label="Membership category" value="Lifestyle" required> <span>Lifestyle</span></label><label class="chk radio"><input type="radio" name="category" data-label="Membership category" value="Flexible" required> <span>Flexible</span></label><label class="chk radio"><input type="radio" name="category" data-label="Membership category" value="Social" required> <span>Social</span></label></div></div>
+    <div class="row2"><label class="f">Preferred start <small>(optional)</small><input class="inp" name="start" data-label="Preferred start" type="month"></label><div></div></div>
+    <label class="f">Anything else? <small>(optional: questions, playing partners, how you heard about us)</small><textarea class="inp" name="message" data-label="Notes" rows="3" maxlength="2000"></textarea></label>
+  </div></fieldset>
   <fieldset><legend>Agreement</legend><div class="form">
-    <label class="chk"><input type="checkbox" name="rules" data-label="Agrees to the rules" value="Yes" required> I wish to become a member of Haverhill Golf Club and will be bound by the constitution and the bylaws of the Club.</label>
-    <label class="chk"><input type="checkbox" name="resign" data-label="Understands resignation terms" value="Yes" required> I understand that on leaving the club or failing to pay my subscriptions I forfeit my rights as a member. If I pay by the credit arrangement, I remain liable for the remaining balance. Resignations must be made in writing to the Manager.</label>
-    <label class="chk"><input type="checkbox" name="marketing" data-label="Happy to hear about events" value="Yes"> I’m happy to hear about activities, events and competitions by post, phone and email. <span class="muted">(optional, and you can opt out at any time)</span></label>
-    <label class="chk"><input type="checkbox" required> I have read how the club uses my information (below).</label></div></fieldset>
+    <label class="chk"><input type="checkbox" name="rules" data-label="Agrees to the rules" value="Yes" required> <span>I wish to become a member of Haverhill Golf Club and agree to be bound by the constitution and bylaws of the Club. <span class="req">*</span></span></label>
+    <label class="chk"><input type="checkbox" name="resign" data-label="Understands resignation terms" value="Yes" required> <span>I understand that on leaving the Club or failing to pay my subscription I forfeit my rights as a member, that I remain liable for any balance under a credit arrangement, and that resignations must be made in writing to the Manager. <span class="req">*</span></span></label>
+    <label class="chk"><input type="checkbox" name="privacy" data-label="Read the privacy information" value="Yes" required> <span>I have read how the Club uses my information (below). <span class="req">*</span></span></label>
+    <label class="chk"><input type="checkbox" name="marketing" data-label="Happy to hear about events" value="Yes"> <span>I would like to hear about activities, events and competitions by post, phone and email. <span class="muted">(Optional; you can opt out at any time.)</span></span></label></div></fieldset>
   <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
-  <div><button class="btn pri" type="submit">Send my application</button></div><div class="form-msg" role="status"></div>
+  <div class="form-actions"><button class="btn pri" type="submit">Submit application</button><span class="small muted">The club will confirm your category and subscription before your membership begins.</span></div>
+  <div class="form-msg" role="status" aria-live="polite"></div>
 </form>
 <div class="prose" style="margin-top:40px"><h2>How we use your information</h2>
 <p>We collect information about you when you join the Golf Club or sign up to receive updates or newsletters, from our website, social media or data capture forms. We only collect the information we need to fulfil our contractual obligations to you as a member: sending subscription renewal notices and AGM information, administering handicaps and competitions, and club and course updates.</p>
@@ -80,7 +104,8 @@
 
 <script>window.HGC = { endpoint: '', email: 'admin@haverhillgc.co.uk', phone: '01440 761951' };</script>
 
-<script src="assets/site.js?v=20261129r"></script>
-<script src="assets/chat.js?v=20261129r"></script>
+<script src="assets/forms.js?v=20261129z"></script>
+<script src="assets/site.js?v=20261129z"></script>
+<script src="assets/chat.js?v=20261129z"></script>
 </body>
 </html>

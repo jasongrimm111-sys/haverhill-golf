@@ -450,3 +450,46 @@ body.hv-js .hv[hidden]{display:none}
 
 .nav .dd .mega-intro .btn{display:inline-flex;color:#fff;padding:12px 18px;font:500 11.5px var(--sans);letter-spacing:.2em;border-radius:0;background:var(--gold);border:1px solid var(--gold)}
 .nav .dd .mega-intro .btn:hover{background:#8f6f45;border-color:#8f6f45;color:#fff}
+
+/* membership application: full width, one panel per section, golf and category side by side on wide screens */
+.apply-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.apply-form>fieldset{background:var(--paper);padding:28px 30px 30px;border:1px solid var(--line)}
+.apply-form>fieldset:first-of-type,.apply-form>fieldset:last-of-type,.apply-form>div,.apply-form>.form-msg{grid-column:1/-1}
+.apply-form legend{font:400 1.5rem var(--serif);color:var(--forest);padding:0 8px}
+@media (max-width:860px){.apply-form{grid-template-columns:minmax(0,1fr)}}
+
+/* forms: required marks, three-column rows, inline messages, membership categories as clear options */
+.req{color:#a8452f;font-weight:600}
+.form-note{grid-column:1/-1;margin:0;font-size:14px;color:var(--muted)}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:760px){.row3{grid-template-columns:minmax(0,1fr)}}
+label.f.bad .inp,label.f.bad select.inp{border-color:#b0412c;background:#fff8f6}
+.err{display:block;color:#a3372a;font:500 13.5px/1.4 var(--sans);margin-top:2px}
+.err.grp{margin:0 0 8px}
+.chk .err{grid-column:1/-1}
+.cat b{display:block;font:500 11.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.opts{gap:8px}
+.chk.radio{min-width:0;border:1px solid var(--line);background:#fff;padding:9px 14px;align-items:center;cursor:pointer;transition:border-color .15s,background .15s}
+.chk.radio input{margin:0}
+.chk.radio:has(input:checked){border-color:var(--forest);background:var(--forest);color:#fff}
+.chk.radio:has(input:focus-visible){outline:3px solid var(--gold-2);outline-offset:2px}
+.form-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+/* phone menu: each section clearly opens to its pages */
+@media (max-width:1023px){
+  .nav>li>button{display:flex;justify-content:space-between;align-items:center}
+  .nav>li>button::after{content:"+";font:300 26px/1 var(--sans);color:var(--gold-2);margin-left:12px}
+  .nav>li.open>button::after{content:"–"}
+  .nav li.open .dd{display:block;border-left:1px solid var(--gold);margin:4px 0 10px 8px;padding:0 0 0 14px}
+  .nav .dd .mega-links a{display:block;padding:11px 4px;border-bottom:1px solid rgba(255,255,255,.07);font:400 17px var(--sans);color:#e8efe9;text-transform:none;letter-spacing:0}
+  .nav .dd .mega-links a small{display:block;font-size:13px;color:#9fb5a8;margin-top:2px}
+}
+
+.ov,.ov:hover,.ov:focus,.ov:visited{color:#fff}
+
+.chk>span{flex:1;min-width:0}
+.chat-form label.chat-ok>span{flex:1}
+
+.quotes.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (max-width:760px){.quotes.two{grid-template-columns:minmax(0,1fr)}}
+.btn{white-space:nowrap}
+@media (max-width:560px){.cta-band{padding:34px 22px}.cta-band .btns{width:100%}.cta-band .btns .btn,.hero .btns .btn{flex:1 1 100%}.btns .btn{max-width:100%}}

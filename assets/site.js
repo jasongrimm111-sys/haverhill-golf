@@ -15,7 +15,7 @@ window.HGC = Object.assign({ endpoint: '', email: 'admin@haverhillgc.co.uk', pho
   const teePickers = $$('[data-tees]');
   if (C && teePickers.length) {
     const set = i => {
-      store.set('hgc-tee', i);
+      store.set('hgc-tee2', i);
       teePickers.forEach(p => $$('button', p).forEach(b => b.classList.toggle('on', +b.dataset.tee === i)));
       const t = C.tees[i];
       $$('[data-hole]').forEach(el => { const h = t.holes[+el.dataset.hole - 1]; if (!h) return; $('[data-v=yards]', el).textContent = h.yards; $('[data-v=par]', el).textContent = h.par; $('[data-v=si]', el).textContent = h.si; });
@@ -26,7 +26,7 @@ window.HGC = Object.assign({ endpoint: '', email: 'admin@haverhillgc.co.uk', pho
     };
     teePickers.forEach(p => $$('button', p).forEach(b => b.onclick = () => set(+b.dataset.tee)));
     $$('[data-tee-row]').forEach(r => { r.tabIndex = 0; r.setAttribute('role', 'button'); r.onclick = () => set(+r.dataset.teeRow); r.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); set(+r.dataset.teeRow); } }; });
-    const saved = +store.get('hgc-tee'); set(saved >= 0 && saved < C.tees.length ? saved : 0);
+    const white = Math.max(0, C.tees.findIndex(t => t.name === 'White')), raw = store.get('hgc-tee2'), saved = raw == null ? -1 : +raw; set(saved >= 0 && saved < C.tees.length ? saved : white);
   }
   function drawScorecard(el, t) {
     const row = h => `<tr><td>${h.n}</td><td class="n">${h.yards}</td><td class="${h.par === 3 ? 'par3' : ''}">${h.par}</td><td>${h.si}</td></tr>`;
@@ -61,7 +61,8 @@ window.HGC = Object.assign({ endpoint: '', email: 'admin@haverhillgc.co.uk', pho
   $$('form[data-send]').forEach(f => f.onsubmit = async e => {
     e.preventDefault(); const msg = $('.form-msg', f), btn = $('button[type=submit]', f);
     if ($('.hp input', f) && $('.hp input', f).value) return;   // a robot filled the hidden box
-    const data = {}; new FormData(f).forEach((v, k) => { if (k === 'website') return; data[k] = data[k] ? [].concat(data[k], v) : v; });
+    if (window.HGCValidate && !(await window.HGCValidate(f))) return;   // clear messages beside each field
+    const data = {}; new FormData(f).forEach((v, k) => { if (k === 'website' || k === 'email2') return; data[k] = data[k] ? [].concat(data[k], v) : v; });
     const kind = f.dataset.send, subject = f.dataset.subject || 'Website enquiry';
     const text = Object.entries(data).map(([k, v]) => `${(f.querySelector(`[name="${k}"]`) || {}).dataset?.label || k}: ${[].concat(v).join(', ')}`).join('\n');
     msg.className = 'form-msg'; btn.disabled = true;
@@ -84,10 +85,10 @@ window.HGC = Object.assign({ endpoint: '', email: 'admin@haverhillgc.co.uk', pho
   if (hv) { document.body.classList.add('hv-js'); const arts = $$('.hv', hv), strip = $('.hstrip'); let cur = 1;
     const show = (n, scroll) => { n = Math.max(1, Math.min(18, n)); cur = n; arts.forEach(a => a.hidden = +a.dataset.hole !== n);
       $$('.hs-nums a').forEach(a => { const on = +a.dataset.go === n; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); if (on) a.scrollIntoView({ block: 'nearest', inline: 'center' }); });
-      history.replaceState(null, '', '#hole-' + n); if (scroll) { const y = strip.getBoundingClientRect().top + scrollY - parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hdr') || 88); scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } };
+      history.replaceState(null, '', '#hole-' + n); if (scroll) { const hdr = (document.querySelector('.hdr') || {}).offsetHeight || 88, y = hv.getBoundingClientRect().top + scrollY - hdr - strip.offsetHeight; scrollTo({ top: Math.max(0, y), behavior: Math.abs(y - scrollY) > 1400 ? 'auto' : 'smooth' }); } };
     $$('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); show(+a.dataset.go, true); }));
     $('.hs-prev').onclick = () => show(cur - 1, true); $('.hs-next').onclick = () => show(cur + 1, true);
-    addEventListener('keydown', e => { if (/input|select|textarea/i.test(e.target.tagName) || document.body.classList.contains('chat-open')) return; if (e.key === 'ArrowRight') show(cur + 1); if (e.key === 'ArrowLeft') show(cur - 1); });
+    addEventListener('keydown', e => { if (/input|select|textarea/i.test(e.target.tagName) || document.body.classList.contains('chat-open')) return; if (e.key === 'ArrowRight') show(cur + 1, true); if (e.key === 'ArrowLeft') show(cur - 1, true); });
     $$('.hv-media', hv).forEach(m => { let x0 = null; m.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true }); m.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) { const p = m.querySelector('.pics'), imgs = p ? $$('img', p) : []; const i = +(p && p.dataset.i || 0);
         if (imgs.length > 1 && ((dx < 0 && i < imgs.length - 1) || (dx > 0 && i > 0))) $$('.pp button', p)[i + (dx < 0 ? 1 : -1)].click(); else show(cur + (dx < 0 ? 1 : -1)); } }, { passive: true }); });
     const m = location.hash.match(/^#hole-(\d+)$/); show(m ? +m[1] : 1, false);

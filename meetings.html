@@ -10,7 +10,7 @@
 <link rel="icon" href="img/crest.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261129r">
+<link rel="stylesheet" href="assets/site.css?v=20261129z">
 
 </head>
 <body>
@@ -43,11 +43,11 @@
   <div class="card"><h3>Equipment</h3><ul class="ticks"><li>Note paper and pens</li><li>Flipchart</li><li>Projector screen</li></ul></div></div></div></section>
 <section class="sec alt"><div class="wrap" style="max-width:900px"><h2>Meeting enquiries</h2><p class="muted">Tell us the date, numbers and layout you have in mind, and we’ll check availability and capacity for you.</p>
 <form class="form card" data-send="contact" data-subject="Meeting enquiry" novalidate>
-  <div class="row2"><label class="f">Your name<input class="inp" name="name" data-label="Name" required autocomplete="name"></label><label class="f">Email<input class="inp" name="email" data-label="Email" type="email" required autocomplete="email"></label></div>
-  <div class="row2"><label class="f">Phone <small>(optional)</small><input class="inp" name="phone" data-label="Phone" type="tel" autocomplete="tel"></label><label class="f">What’s it about?<select class="inp" name="topic" data-label="About"><option>Meeting or conference</option></select></label></div>
-  <div class="row2"><label class="f">Date<input class="inp" name="date" data-label="Date"></label><label class="f">Number of people<input class="inp" name="people" data-label="People" inputmode="numeric"></label></div><label class="f">Message<textarea class="inp" name="message" data-label="Message" rows="5" required></textarea></label>
+  <div class="row2"><label class="f">Your name<input class="inp" name="name" data-label="Name" required autocomplete="name"></label><label class="f">Email<input class="inp" name="email" data-label="Email" type="email" required data-validate="email" autocomplete="email" inputmode="email"></label></div>
+  <div class="row2"><label class="f">Phone <small>(optional)</small><input class="inp" name="phone" data-label="Phone" type="tel" data-validate="phone" autocomplete="tel" inputmode="tel"></label><label class="f">What’s it about?<select class="inp" name="topic" data-label="About"><option>Meeting or conference</option></select></label></div>
+  <div class="row2"><label class="f">Date<input class="inp" name="date" data-label="Date"></label><label class="f">Number of people<input class="inp" name="people" data-label="Number of people" inputmode="numeric" data-validate="count"></label></div><label class="f">Message<textarea class="inp" name="message" data-label="Message" rows="5" required></textarea></label>
   <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
-  <label class="chk"><input type="checkbox" required> I’m happy for the club to use these details to reply to me, as set out in the <a href="privacy.html">privacy policy</a>.</label>
+  <label class="chk"><input type="checkbox" data-label="Agreement" required> <span>I’m happy for the club to use these details to reply to me, as set out in the <a href="privacy.html">privacy policy</a>.</span></label>
   <div><button class="btn dark" type="submit">Send to the club</button></div><div class="form-msg" role="status"></div></form></div></section>
 </main>
 <footer class="ftr"><div class="wrap">
@@ -64,7 +64,8 @@
 
 <script>window.HGC = { endpoint: '', email: 'admin@haverhillgc.co.uk', phone: '01440 761951' };</script>
 
-<script src="assets/site.js?v=20261129r"></script>
-<script src="assets/chat.js?v=20261129r"></script>
+<script src="assets/forms.js?v=20261129z"></script>
+<script src="assets/site.js?v=20261129z"></script>
+<script src="assets/chat.js?v=20261129z"></script>
 </body>
 </html>

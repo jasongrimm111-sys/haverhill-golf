@@ -10,7 +10,7 @@
 <link rel="icon" href="img/crest.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/site.css?v=20261129r">
+<link rel="stylesheet" href="assets/site.css?v=20261129z">
 
 </head>
 <body>
@@ -35,11 +35,11 @@
 
 <section class="page-hero"><img class="bg" src="img/clubhouse.jpg" alt=""><div class="wrap"><p class="eyebrow">Contact</p><h1>Contact & find us</h1><p class="lead">Telephone, email or send a message and a member of the team will respond promptly.</p></div></section>
 <section class="sec"><div class="wrap split" style="align-items:start"><div><h2>Send a message</h2><form class="form card" data-send="contact" data-subject="Website enquiry" novalidate>
-  <div class="row2"><label class="f">Your name<input class="inp" name="name" data-label="Name" required autocomplete="name"></label><label class="f">Email<input class="inp" name="email" data-label="Email" type="email" required autocomplete="email"></label></div>
-  <div class="row2"><label class="f">Phone <small>(optional)</small><input class="inp" name="phone" data-label="Phone" type="tel" autocomplete="tel"></label><label class="f">What’s it about?<select class="inp" name="topic" data-label="About"><option>General enquiry</option><option>Tee times &amp; green fees</option><option>Membership</option><option>Lessons &amp; Swing Studio</option><option>Society or golf day</option><option>Function, meeting or event</option><option>Something else</option></select></label></div>
+  <div class="row2"><label class="f">Your name<input class="inp" name="name" data-label="Name" required autocomplete="name"></label><label class="f">Email<input class="inp" name="email" data-label="Email" type="email" required data-validate="email" autocomplete="email" inputmode="email"></label></div>
+  <div class="row2"><label class="f">Phone <small>(optional)</small><input class="inp" name="phone" data-label="Phone" type="tel" data-validate="phone" autocomplete="tel" inputmode="tel"></label><label class="f">What’s it about?<select class="inp" name="topic" data-label="About"><option>General enquiry</option><option>Tee times &amp; green fees</option><option>Membership</option><option>Lessons &amp; Swing Studio</option><option>Society or golf day</option><option>Function, meeting or event</option><option>Something else</option></select></label></div>
   <label class="f">Message<textarea class="inp" name="message" data-label="Message" rows="5" required></textarea></label>
   <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off"></label>
-  <label class="chk"><input type="checkbox" required> I’m happy for the club to use these details to reply to me, as set out in the <a href="privacy.html">privacy policy</a>.</label>
+  <label class="chk"><input type="checkbox" data-label="Agreement" required> <span>I’m happy for the club to use these details to reply to me, as set out in the <a href="privacy.html">privacy policy</a>.</span></label>
   <div><button class="btn dark" type="submit">Send to the club</button></div><div class="form-msg" role="status"></div></form></div>
   <div><div class="card"><h3>Haverhill Golf Club</h3><p>Coupals Road, Haverhill, Suffolk CB9 7UW</p><p><a href="tel:+441440761951"><b>01440 761951</b></a><br><a href="mailto:admin@haverhillgc.co.uk">admin@haverhillgc.co.uk</a></p><p class="small muted">Pro Shop & lessons: 01440 761951 (option 4) · <a href="mailto:info@ollierushgolf.co.uk">info@ollierushgolf.co.uk</a></p>
     <div class="btns"><a class="btn dark sm" href="#" data-chat="">Ask the club</a><a class="btn sm" href="https://haverhill.hub.clubv1.com/visitors/booking" target="_blank" rel="noopener">Book a tee time</a></div></div>
@@ -61,7 +61,8 @@
 <script>document.getElementById('mapBtn').onclick=function(){var f=document.createElement('iframe');f.title='Map of Haverhill Golf Club';f.loading='lazy';f.src='https://www.google.com/maps?q=Haverhill+Golf+Club,+Coupals+Road,+Haverhill+CB9+7UW&output=embed';this.replaceWith(f)};</script>
 <script>window.HGC = { endpoint: '', email: 'admin@haverhillgc.co.uk', phone: '01440 761951' };</script>
 
-<script src="assets/site.js?v=20261129r"></script>
-<script src="assets/chat.js?v=20261129r"></script>
+<script src="assets/forms.js?v=20261129z"></script>
+<script src="assets/site.js?v=20261129z"></script>
+<script src="assets/chat.js?v=20261129z"></script>
 </body>
 </html>

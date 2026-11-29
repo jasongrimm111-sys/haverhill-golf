@@ -75,18 +75,18 @@
   // the contact form, inside the chat
   function contactForm() {
     if (logEl.querySelector('.chat-form')) { logEl.querySelector('.chat-form input').focus(); return; }
-    const f = document.createElement('form'); f.className = 'chat-form';
+    const f = document.createElement('form'); f.className = 'chat-form'; f.noValidate = true; f.dataset.send = 'contact';
     f.innerHTML = `<b>Contact the club</b><span>We’ll send your message, and our chat so far, to the team at Haverhill Golf Club.</span>
-      <label>Your name<input name="name" required maxlength="80" autocomplete="name"></label>
-      <label>Email<input name="email" type="email" required maxlength="120" autocomplete="email"></label>
-      <label>Phone <small>(optional)</small><input name="phone" type="tel" maxlength="30" autocomplete="tel"></label>
+      <label>Your name<input name="name" data-label="Name" required maxlength="80" autocomplete="name"></label>
+      <label>Email<input name="email" data-label="Email" type="email" required data-validate="email" maxlength="120" autocomplete="email" inputmode="email"></label>
+      <label>Phone <small>(optional)</small><input name="phone" data-label="Phone" type="tel" data-validate="phone" maxlength="30" autocomplete="tel" inputmode="tel"></label>
       <label>What’s it about?<select name="topic"><option>General enquiry</option><option>Tee times & green fees</option><option>Membership</option><option>Lessons & Swing Studio</option><option>Society or golf day</option><option>Function, meeting or event</option><option>Something else</option></select></label>
-      <label>Message<textarea name="message" rows="3" required maxlength="2000"></textarea></label>
+      <label>Message<textarea name="message" data-label="Message" rows="3" required maxlength="2000"></textarea></label>
       <label class="hp" aria-hidden="true">Leave empty<input name="website" tabindex="-1" autocomplete="off"></label>
-      <label class="chat-ok"><input type="checkbox" required> I’m happy for the club to use these details to reply to me (<a href="privacy.html" target="_blank">privacy policy</a>).</label>
+      <label class="chat-ok"><input type="checkbox" data-label="Agreement" required> <span>I’m happy for the club to use these details to reply to me (<a href="privacy.html" target="_blank">privacy policy</a>).</span></label>
       <button class="btn dark sm" type="submit">Send to the club</button><div class="chat-sent" hidden></div>`;
     say('assistant', '', f); f.querySelector('input').focus();
-    f.onsubmit = async ev => { ev.preventDefault(); if (f.website.value) return; const d = Object.fromEntries(new FormData(f)); delete d.website;
+    f.onsubmit = async ev => { ev.preventDefault(); ev.stopImmediatePropagation(); if (f.website.value) return; if (window.HGCValidate && !(await window.HGCValidate(f))) return; const d = Object.fromEntries(new FormData(f)); delete d.website;
       const chat = log.map(m => (m.role === 'user' ? 'Visitor: ' : 'Assistant: ') + m.content).join('\n'), out = f.querySelector('.chat-sent'), b = f.querySelector('button[type=submit]'); b.disabled = true;
       if (C.endpoint) { try { const r = await fetch(C.endpoint.replace(/\/$/, '') + '/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ subject: 'Website chat: ' + d.topic, fields: { ...d, chat }, page: location.pathname }) });
           if (r.ok) { out.hidden = false; out.textContent = 'Sent. Thank you, the team will reply by email' + (d.phone ? ' or phone' : '') + ' as soon as they can.'; f.querySelectorAll('input,select,textarea,button').forEach(x => x.disabled = true); return; } } catch (err) {} }

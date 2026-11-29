@@ -94,7 +94,7 @@
       location.href = `mailto:${C.email}?subject=${encodeURIComponent('Website enquiry: ' + d.topic)}&body=${encodeURIComponent(body.slice(0, 1800))}`;
       out.hidden = false; out.textContent = `Your email app should open with the message ready to send to ${C.email}. If not, please call ${C.phone}.`; b.disabled = false; };
   }
-  function open() { panel.hidden = false; root.classList.add('on'); document.body.classList.add('chat-open'); fab.setAttribute('aria-expanded', 'true'); input.focus();
+  function open() { panel.hidden = false; root.classList.add('on'); document.body.classList.add('chat-open'); fab.setAttribute('aria-expanded', 'true'); if (matchMedia('(hover: hover) and (pointer: fine)').matches) input.focus();   // phones: no keyboard until they tap the box, so the popular questions show
     if (!logEl.children.length) { const w = document.createElement('div'); w.className = 'chat-welcome'; w.innerHTML = '<b>Hello, how can we help?</b><span>Ask about green fees, tee times, the course, membership, lessons, societies or the clubhouse.</span>'; logEl.appendChild(w);
       const s = document.createElement('div'); s.className = 'chat-sugg'; s.innerHTML = '<small>Popular questions</small>' + SUGG.map(x => `<button type="button">${esc(x)}</button>`).join(''); s.querySelectorAll('button').forEach(b => b.onclick = () => send(b.textContent)); logEl.appendChild(s); } }
   function close() { panel.hidden = true; root.classList.remove('on'); document.body.classList.remove('chat-open'); fab.setAttribute('aria-expanded', 'false'); fab.focus(); }

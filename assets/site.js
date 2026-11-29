@@ -7,7 +7,7 @@ window.HGC = Object.assign({ endpoint: '', email: 'admin@haverhillgc.co.uk', pho
   // ---- menu ----
   const mb = $('.menu-btn');
   if (mb) mb.onclick = () => { const o = document.body.classList.toggle('menu-open'); mb.setAttribute('aria-expanded', o); mb.textContent = o ? 'Close' : 'Menu'; };
-  $$('.nav > li > button').forEach(b => b.onclick = () => { if (innerWidth > 1320) return; const li = b.parentElement, o = li.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
+  $$('.nav > li > button').forEach(b => b.onclick = () => { if (innerWidth > 1023) return; const li = b.parentElement, o = li.classList.toggle('open'); b.setAttribute('aria-expanded', o); });
   addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.classList.contains('menu-open')) mb.click(); });
 
   // ---- tees (course guide and scorecard share the choice) ----
@@ -21,8 +21,11 @@ window.HGC = Object.assign({ endpoint: '', email: 'admin@haverhillgc.co.uk', pho
       $$('[data-hole]').forEach(el => { const h = t.holes[+el.dataset.hole - 1]; if (!h) return; $('[data-v=yards]', el).textContent = h.yards; $('[data-v=par]', el).textContent = h.par; $('[data-v=si]', el).textContent = h.si; });
       const sc = $('#scorecard'); if (sc) drawScorecard(sc, t);
       $$('[data-tee-name]').forEach(el => el.textContent = t.name);
+      $$('[data-tee-row]').forEach(r => r.classList.toggle('on', +r.dataset.teeRow === i));
+      const tot = (x, y, k) => t.holes.slice(x, y).reduce((n, h) => n + h[k], 0).toLocaleString('en-GB'); $$('[data-tot]').forEach(el => { el.textContent = { out: tot(0, 9, 'yards'), in: tot(9, 18, 'yards'), all: tot(0, 18, 'yards'), par: tot(0, 18, 'par') }[el.dataset.tot]; });
     };
     teePickers.forEach(p => $$('button', p).forEach(b => b.onclick = () => set(+b.dataset.tee)));
+    $$('[data-tee-row]').forEach(r => { r.tabIndex = 0; r.setAttribute('role', 'button'); r.onclick = () => set(+r.dataset.teeRow); r.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); set(+r.dataset.teeRow); } }; });
     const saved = +store.get('hgc-tee'); set(saved >= 0 && saved < C.tees.length ? saved : 0);
   }
   function drawScorecard(el, t) {
@@ -75,6 +78,20 @@ window.HGC = Object.assign({ endpoint: '', email: 'admin@haverhillgc.co.uk', pho
   const lb = $('.lightbox');
   if (lb) { $$('.gallery a').forEach(a => a.onclick = e => { e.preventDefault(); $('img', lb).src = a.href; $('img', lb).alt = $('img', a).alt; lb.classList.add('on'); $('button', lb).focus(); });
     lb.onclick = e => { if (e.target !== $('img', lb)) lb.classList.remove('on'); }; addEventListener('keydown', e => { if (e.key === 'Escape') lb.classList.remove('on'); }); }
+
+  // ---- hole-by-hole viewer: one hole at a time, sticky strip, previous/next, keys, swipe, #hole-N links ----
+  const hv = $('.hv-wrap');
+  if (hv) { document.body.classList.add('hv-js'); const arts = $$('.hv', hv), strip = $('.hstrip'); let cur = 1;
+    const show = (n, scroll) => { n = Math.max(1, Math.min(18, n)); cur = n; arts.forEach(a => a.hidden = +a.dataset.hole !== n);
+      $$('.hs-nums a').forEach(a => { const on = +a.dataset.go === n; a.classList.toggle('on', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); if (on) a.scrollIntoView({ block: 'nearest', inline: 'center' }); });
+      history.replaceState(null, '', '#hole-' + n); if (scroll) { const y = strip.getBoundingClientRect().top + scrollY - parseInt(getComputedStyle(document.documentElement).getPropertyValue('--hdr') || 88); scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } };
+    $$('[data-go]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); show(+a.dataset.go, true); }));
+    $('.hs-prev').onclick = () => show(cur - 1, true); $('.hs-next').onclick = () => show(cur + 1, true);
+    addEventListener('keydown', e => { if (/input|select|textarea/i.test(e.target.tagName) || document.body.classList.contains('chat-open')) return; if (e.key === 'ArrowRight') show(cur + 1); if (e.key === 'ArrowLeft') show(cur - 1); });
+    $$('.hv-media', hv).forEach(m => { let x0 = null; m.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true }); m.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) { const p = m.querySelector('.pics'), imgs = p ? $$('img', p) : []; const i = +(p && p.dataset.i || 0);
+        if (imgs.length > 1 && ((dx < 0 && i < imgs.length - 1) || (dx > 0 && i > 0))) $$('.pp button', p)[i + (dx < 0 ? 1 : -1)].click(); else show(cur + (dx < 0 ? 1 : -1)); } }, { passive: true }); });
+    const m = location.hash.match(/^#hole-(\d+)$/); show(m ? +m[1] : 1, false);
+    addEventListener('hashchange', () => { const k = location.hash.match(/^#hole-(\d+)$/); if (k) show(+k[1], true); }); }
 
   // ---- year in footer ----
   $$('[data-year]').forEach(el => el.textContent = new Date().getFullYear());

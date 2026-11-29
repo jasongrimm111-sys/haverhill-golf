@@ -575,3 +575,15 @@ fieldset>legend+*{clear:both}
 @media (max-width:640px){.cookie-bar{left:10px;right:10px;bottom:10px}.cookie-in{padding:16px}.cookie-btns{width:100%}.cookie-btns .btn{flex:1}}
 
 h2.as-h3{font-size:1.35rem}.card h2.as-h3{font-size:1.55rem;margin-bottom:.35em}.sponsors .card h2.as-h3{font-size:1.15rem}
+
+/* accessibility (WCAG 2.2 AA, 2026-11-29): brass text and buttons dark enough to read (4.5:1); light brass on the dark green */
+:root{--gold:#86663d}
+.page-hero .eyebrow,.hero .eyebrow,.sec.dark .eyebrow,.ftr .eyebrow,.tile .eyebrow,.page-hero .crumbs a{color:var(--gold-2)}
+@media (max-width:640px){input.inp,select.inp,textarea.inp,.inp{font-size:16px}}   /* phones don't jump-zoom into form fields */
+.tbl-wrap:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+/* clear keyboard focus everywhere; light ring on the dark green */
+a:focus-visible,button:focus-visible,summary:focus-visible,[tabindex]:focus-visible,input[type=checkbox]:focus-visible,input[type=radio]:focus-visible{outline:2px solid var(--fairway);outline-offset:3px}
+.hdr :focus-visible,.ftr :focus-visible,.page-hero :focus-visible,.hero :focus-visible,.sec.dark :focus-visible,.notice-bar :focus-visible{outline-color:#f0e2c8}
+.inp:focus{box-shadow:0 0 0 3px rgba(47,106,71,.45)}
+/* people who ask their device for less motion */
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}

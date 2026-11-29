@@ -70,7 +70,7 @@ window.HGC = Object.assign({ endpoint: '', email: 'admin@haverhillgc.co.uk', pho
     if (HGC.endpoint) { try {
         const r = await fetch(HGC.endpoint.replace(/\/$/, '') + '/' + kind, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ subject, fields: data, page: location.pathname }) });
         const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || 'not sent');
-        msg.textContent = f.dataset.ok || 'Thank you. Your message has been sent to the club, and we’ll reply as soon as we can.'; msg.className = 'form-msg ok'; f.reset(); btn.disabled = false; return;
+        msg.textContent = f.dataset.ok || 'Thank you. Your message has been sent to the club, and we’ll reply as soon as we can.'; msg.className = 'form-msg ok'; document.dispatchEvent(new CustomEvent('hgc:sent', { detail: { form: f.classList.contains('apply-form') ? 'apply' : 'enquiry', topic: f.topic ? f.topic.value : '' } })); f.reset(); btn.disabled = false; return;
       } catch (err) { /* fall back to email below */ } }
     location.href = `mailto:${HGC.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
     msg.textContent = `Your email app should open with your message ready to send to ${HGC.email}. If it doesn’t, please email or call us on ${HGC.phone}.`; msg.className = 'form-msg ok'; btn.disabled = false;

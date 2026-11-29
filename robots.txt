@@ -1,2 +1,3 @@
 User-agent: *
 Allow: /
+# Preview site: every page carries a noindex tag until it moves to the club’s own address.

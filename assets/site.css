@@ -552,3 +552,16 @@ fieldset>legend::after{content:"";position:absolute;left:0;bottom:-1px;width:48p
 fieldset>legend+*{clear:both}
 
 @media (max-width:1023px){.nav .dd,.nav li.open .dd{border-top:0!important;box-shadow:none}}
+
+/* announcement bar (set in the admin under Miscellaneous text) */
+.notice-bar{background:var(--gold);color:#fff;font-size:15px;position:relative;z-index:60}
+.notice-bar .wrap{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;padding:10px 48px 10px 20px;position:relative}
+.notice-bar a{color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.notice-bar button{position:absolute;right:10px;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;background:none;color:#fff;font-size:24px;line-height:1;cursor:pointer}
+/* pages created in the admin */
+.cp{max-width:780px}.cp h2{margin:1.6em 0 .5em}.cp h2:first-child{margin-top:0}.cp p{margin:0 0 1.1em}
+.cp figure{margin:2em 0}.cp figure img{display:block;width:100%;height:auto;border-radius:2px}.cp figcaption{margin-top:8px;font-size:14px;color:var(--muted)}
+.cp blockquote{margin:2em 0;padding:4px 0 4px 22px;border-left:2px solid var(--gold);font:italic 400 1.35rem/1.5 var(--serif);color:var(--forest)}
+.cp .btns{margin:1.6em 0}
+.cp .two-col{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:center;margin:2em 0}.cp .two-col img{width:100%;height:auto}
+@media (max-width:640px){.cp .two-col{grid-template-columns:1fr}}

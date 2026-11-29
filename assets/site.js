@@ -122,12 +122,23 @@ window.HGC = Object.assign({ endpoint: '', email: 'admin@haverhillgc.co.uk', pho
       const r = $(`input[name=mtype][value="${type}"]`, ap); if (r && !$('input[name=mtype]:checked', ap)) { r.checked = true; pick(); } }); }
 })();
 
-/* ---- text edited in the admin (content.json): applied as plain text to the tagged headings and paragraphs ---- */
+/* ---- wording, pictures and the announcement bar edited in the admin (content.json) ---- */
 (() => {
-  if (!document.querySelector('[data-t]')) return;
   fetch('content.json?' + Math.floor(Date.now() / 60000), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(c => {
-    if (!c || !c.text) return;
-    document.querySelectorAll('[data-t]').forEach(el => { const v = c.text[el.dataset.t]; if (typeof v === 'string' && v.trim()) el.textContent = v; });
+    if (!c) return;
+    const T = c.text || {}, I = c.img || {}, safe = s => /^(img\/[\w\/.-]+|https:\/\/[\w.-]+\/[\w\/.%-]+)$/.test(String(s || ''));
+    document.querySelectorAll('[data-t]').forEach(el => { const v = T[el.dataset.t]; if (typeof v === 'string' && v.trim()) el.textContent = v; });
+    document.querySelectorAll('img[data-i]').forEach(el => { const v = I[el.dataset.i]; if (!v) return; if (v.src && safe(v.src)) { el.removeAttribute('srcset'); el.src = v.src; } if (typeof v.alt === 'string') el.alt = v.alt; });
+    const n = c.notice;
+    if (n && n.on && n.text && !sessionStorage.getItem('hgc-notice-' + (n.id || ''))) {
+      const bar = document.createElement('div'); bar.className = 'notice-bar'; bar.setAttribute('role', 'status');
+      const link = n.link && /^(https?:\/\/|[\w.-]+\.html)/.test(n.link) ? n.link : '';
+      bar.innerHTML = '<div class="wrap"><span></span>' + (link ? '<a></a>' : '') + '<button type="button" aria-label="Close">×</button></div>';
+      bar.querySelector('span').textContent = n.text;
+      if (link) { const a = bar.querySelector('a'); a.href = link; a.textContent = n.linkText || 'Find out more'; if (/^https?:/.test(link)) { a.target = '_blank'; a.rel = 'noopener'; } }
+      bar.querySelector('button').onclick = () => { bar.remove(); try { sessionStorage.setItem('hgc-notice-' + (n.id || ''), '1'); } catch (e) {} };
+      document.body.prepend(bar);
+    }
   }).catch(() => {});
 })();
 
